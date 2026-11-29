@@ -32,6 +32,7 @@ from .topics import (
     confcheck,
     textfold,
     tzoff,
+    ctxbudget,
 )
 
 ALL_MODULES = [
@@ -65,6 +66,7 @@ ALL_MODULES = [
     confcheck,
     textfold,
     tzoff,
+    ctxbudget,
 ]
 
 
