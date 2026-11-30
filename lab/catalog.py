@@ -33,6 +33,7 @@ from .topics import (
     textfold,
     tzoff,
     ctxbudget,
+    textdiff,
 )
 
 ALL_MODULES = [
@@ -67,6 +68,7 @@ ALL_MODULES = [
     textfold,
     tzoff,
     ctxbudget,
+    textdiff,
 ]
 
 
