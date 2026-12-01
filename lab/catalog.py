@@ -34,6 +34,7 @@ from .topics import (
     tzoff,
     ctxbudget,
     textdiff,
+    ratelimit,
 )
 
 ALL_MODULES = [
@@ -69,6 +70,7 @@ ALL_MODULES = [
     tzoff,
     ctxbudget,
     textdiff,
+    ratelimit,
 ]
 
 
