@@ -203,6 +203,14 @@
       "status": "ok",
       "note": "",
       "finished_at": "2026-12-01T09:30:56"
+    },
+    {
+      "date": "2026-12-02",
+      "slug": "logrot",
+      "project": "2026-12-02__logrot",
+      "status": "ok",
+      "note": "",
+      "finished_at": "2026-12-02T09:32:13"
     }
   ]
 }
