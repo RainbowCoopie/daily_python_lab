@@ -36,6 +36,7 @@ from .topics import (
     textdiff,
     ratelimit,
     logrot,
+    idemkey,
 )
 
 ALL_MODULES = [
@@ -73,6 +74,7 @@ ALL_MODULES = [
     textdiff,
     ratelimit,
     logrot,
+    idemkey,
 ]
 
 
