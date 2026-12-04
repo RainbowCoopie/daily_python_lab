@@ -37,6 +37,7 @@ from .topics import (
     ratelimit,
     logrot,
     idemkey,
+    configmerge,
 )
 
 ALL_MODULES = [
@@ -75,6 +76,7 @@ ALL_MODULES = [
     ratelimit,
     logrot,
     idemkey,
+    configmerge,
 ]
 
 
