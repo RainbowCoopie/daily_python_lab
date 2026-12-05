@@ -38,6 +38,7 @@ from .topics import (
     logrot,
     idemkey,
     configmerge,
+    paging,
 )
 
 ALL_MODULES = [
@@ -77,6 +78,7 @@ ALL_MODULES = [
     logrot,
     idemkey,
     configmerge,
+    paging,
 ]
 
 
