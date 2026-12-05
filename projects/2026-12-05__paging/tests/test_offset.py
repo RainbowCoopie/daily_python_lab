@@ -27,6 +27,13 @@ def test_shown_counts_actual_rows_not_page_times_size() -> None:
     assert page.page * page.per_page == 60   # 错误算法会给这个数
 
 
+def test_shown_is_clamped_to_total_on_out_of_range_page() -> None:
+    """越界页不能算出"展示了 160 行" —— 总数只有 45。"""
+    page = paginate(ITEMS, page=9, per_page=20)
+    assert page.items == []
+    assert page.shown == 45
+
+
 def test_out_of_range_page_is_empty_but_total_kept() -> None:
     page = paginate(ITEMS, page=9, per_page=20)
     assert page.items == []

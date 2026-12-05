@@ -29,8 +29,8 @@ class Page:
 
     @property
     def shown(self) -> int:
-        """截至本页共展示多少行 —— 按实际条数算, 不能用 page * per_page。"""
-        return (self.page - 1) * self.per_page + len(self.items)
+        """截至本页共展示多少行 —— 按实际条数算, 并夹到 total(越界页不会算出超过总数)。"""
+        return min(self.total, (self.page - 1) * self.per_page + len(self.items))
 
 
 def paginate(items: Sequence[Any], page: int, per_page: int) -> Page:
