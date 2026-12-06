@@ -39,6 +39,7 @@ from .topics import (
     idemkey,
     configmerge,
     paging,
+    dialect,
 )
 
 ALL_MODULES = [
@@ -79,6 +80,7 @@ ALL_MODULES = [
     idemkey,
     configmerge,
     paging,
+    dialect,
 ]
 
 

@@ -235,6 +235,14 @@
       "status": "ok",
       "note": "",
       "finished_at": "2026-12-05T09:30:41"
+    },
+    {
+      "date": "2026-12-06",
+      "slug": "dialect",
+      "project": "2026-12-06__dialect",
+      "status": "ok",
+      "note": "",
+      "finished_at": "2026-12-06T09:30:39"
     }
   ]
 }
