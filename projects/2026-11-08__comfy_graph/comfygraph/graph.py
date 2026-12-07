@@ -66,7 +66,9 @@ class Graph:
     def topo_sort(self) -> list[str]:
         indegree = {nid: 0 for nid in self.nodes}
         for node in self.nodes.values():
-            for dep in self._deps(node):
+            # 按"上游节点"去重计数: 同一个上游连到这个节点的两个输入槽, 只算一条边。
+            # 不去重的话, 计数按连线、减计数按节点, 入度永远回不到 0 —— 会被误判成有环。
+            for dep in set(self._deps(node)):
                 if dep in indegree:
                     indegree[node.id] += 1
         ready = sorted(nid for nid, deg in indegree.items() if deg == 0)

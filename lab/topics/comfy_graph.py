@@ -89,7 +89,9 @@ class Graph:
     def topo_sort(self) -> list[str]:
         indegree = {nid: 0 for nid in self.nodes}
         for node in self.nodes.values():
-            for dep in self._deps(node):
+            # 按"上游节点"去重计数: 同一个上游连到这个节点的两个输入槽, 只算一条边。
+            # 不去重的话, 计数按连线、减计数按节点, 入度永远回不到 0 —— 会被误判成有环。
+            for dep in set(self._deps(node)):
                 if dep in indegree:
                     indegree[node.id] += 1
         ready = sorted(nid for nid, deg in indegree.items() if deg == 0)
@@ -184,5 +186,38 @@ def test_to_prompt_shape() -> None:
     assert prompt["3"]["class_type"] == "KSampler"
     assert prompt["3"]["inputs"]["positive"] == ["6", 0]
     assert prompt["4"]["inputs"]["ckpt_name"] == "sd_xl.safetensors"
+
+
+def test_two_inputs_from_same_node_is_not_a_cycle() -> None:
+    """同一个上游连到两个输入槽是真实现象, 不能因为边数多于节点数就误报有环。"""
+    g = Graph()
+    g.add_node("1", "Loader")
+    g.add_node("2", "Sampler")
+    g.link("1", 0, "2", "model")
+    g.link("1", 1, "2", "clip")
+    assert g.topo_sort() == ["1", "2"]
+
+
+def test_diamond_graph() -> None:
+    g = Graph()
+    for node_id in ("1", "2", "3", "4"):
+        g.add_node(node_id, "N" + node_id)
+    g.link("1", 0, "2", "in")
+    g.link("1", 0, "3", "in")
+    g.link("2", 0, "4", "in")
+    g.link("3", 0, "4", "in")
+    order = g.topo_sort()
+    assert order[0] == "1" and order[-1] == "4"
+
+
+def test_duplicate_edges_still_detect_real_cycles() -> None:
+    g = Graph()
+    g.add_node("1", "A")
+    g.add_node("2", "B")
+    g.link("1", 0, "2", "x")
+    g.link("1", 1, "2", "y")
+    g.link("2", 0, "1", "z")
+    with pytest.raises(CycleError):
+        g.topo_sort()
 ''',
 }
