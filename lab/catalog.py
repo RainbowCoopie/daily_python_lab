@@ -40,6 +40,7 @@ from .topics import (
     configmerge,
     paging,
     dialect,
+    promptfill,
 )
 
 ALL_MODULES = [
@@ -81,6 +82,7 @@ ALL_MODULES = [
     configmerge,
     paging,
     dialect,
+    promptfill,
 ]
 
 
