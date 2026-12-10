@@ -42,6 +42,7 @@ from .topics import (
     dialect,
     promptfill,
     progress,
+    redos,
 )
 
 ALL_MODULES = [
@@ -85,6 +86,7 @@ ALL_MODULES = [
     dialect,
     promptfill,
     progress,
+    redos,
 ]
 
 
