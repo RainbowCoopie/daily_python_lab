@@ -43,6 +43,7 @@ from .topics import (
     promptfill,
     progress,
     redos,
+    cksum,
 )
 
 ALL_MODULES = [
@@ -87,6 +88,7 @@ ALL_MODULES = [
     promptfill,
     progress,
     redos,
+    cksum,
 ]
 
 
