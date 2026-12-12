@@ -44,6 +44,7 @@ from .topics import (
     progress,
     redos,
     cksum,
+    urlkit,
 )
 
 ALL_MODULES = [
@@ -89,6 +90,7 @@ ALL_MODULES = [
     progress,
     redos,
     cksum,
+    urlkit,
 ]
 
 
