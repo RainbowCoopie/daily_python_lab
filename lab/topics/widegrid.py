@@ -76,8 +76,8 @@ def truncate(text: str, limit: int, ellipsis: str = "…") -> str:
     if text_width(text) <= limit:
         return text
     budget = limit - text_width(ellipsis)
-    if budget <= 0:
-        return ""
+    if budget < 0:
+        return ""          # 连省略号都放不下
     used = 0
     kept: list[str] = []
     for ch in text:
@@ -231,6 +231,16 @@ def test_truncate_custom_ellipsis() -> None:
     assert truncate("abcdef", 5, ellipsis="..") == "abc.."
 
 
+def test_truncate_limit_equal_to_ellipsis_width_keeps_ellipsis() -> None:
+    """limit 正好等于省略号宽度时, 应当只剩省略号, 而不是空串。"""
+    assert truncate("abcdef", 1) == "…"
+    assert text_width(truncate("abcdef", 1)) == 1
+
+
+def test_truncate_returns_empty_only_when_ellipsis_cannot_fit() -> None:
+    assert truncate("abcdef", 0) == ""
+
+
 def test_truncate_result_never_exceeds_limit() -> None:
     for limit in range(0, 12):
         assert text_width(truncate("中文abcdef混合", limit)) <= limit
@@ -302,6 +312,14 @@ def test_max_width_truncates_cells() -> None:
     out = render([["中文字符很长", "b"]], max_width=5)
     assert out.splitlines()[0].startswith("中文…")
     assert len(widths_of(out)) == 1
+
+
+def test_max_width_one_does_not_collapse_the_table() -> None:
+    """max_width 很小时列宽不能变成 0, 否则整张表塌成 ' | x'。"""
+    out = render([["中文", "x"], ["a", "y"]], max_width=1)
+    assert len(widths_of(out)) == 1
+    assert "|" in out
+    assert not out.splitlines()[0].startswith("|")
 
 
 def test_aligns_length_must_match() -> None:

@@ -38,8 +38,8 @@ def truncate(text: str, limit: int, ellipsis: str = "…") -> str:
     if text_width(text) <= limit:
         return text
     budget = limit - text_width(ellipsis)
-    if budget <= 0:
-        return ""
+    if budget < 0:
+        return ""          # 连省略号都放不下
     used = 0
     kept: list[str] = []
     for ch in text:

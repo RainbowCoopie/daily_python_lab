@@ -62,6 +62,16 @@ def test_truncate_custom_ellipsis() -> None:
     assert truncate("abcdef", 5, ellipsis="..") == "abc.."
 
 
+def test_truncate_limit_equal_to_ellipsis_width_keeps_ellipsis() -> None:
+    """limit 正好等于省略号宽度时, 应当只剩省略号, 而不是空串。"""
+    assert truncate("abcdef", 1) == "…"
+    assert text_width(truncate("abcdef", 1)) == 1
+
+
+def test_truncate_returns_empty_only_when_ellipsis_cannot_fit() -> None:
+    assert truncate("abcdef", 0) == ""
+
+
 def test_truncate_result_never_exceeds_limit() -> None:
     for limit in range(0, 12):
         assert text_width(truncate("中文abcdef混合", limit)) <= limit

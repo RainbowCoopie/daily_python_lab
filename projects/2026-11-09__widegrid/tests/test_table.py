@@ -51,6 +51,14 @@ def test_max_width_truncates_cells() -> None:
     assert len(widths_of(out)) == 1
 
 
+def test_max_width_one_does_not_collapse_the_table() -> None:
+    """max_width 很小时列宽不能变成 0, 否则整张表塌成 ' | x'。"""
+    out = render([["中文", "x"], ["a", "y"]], max_width=1)
+    assert len(widths_of(out)) == 1
+    assert "|" in out
+    assert not out.splitlines()[0].startswith("|")
+
+
 def test_aligns_length_must_match() -> None:
     with pytest.raises(ValueError):
         render([["a", "b"]], aligns=["left"])
