@@ -45,6 +45,7 @@ from .topics import (
     redos,
     cksum,
     urlkit,
+    robots,
 )
 
 ALL_MODULES = [
@@ -91,6 +92,7 @@ ALL_MODULES = [
     redos,
     cksum,
     urlkit,
+    robots,
 ]
 
 
