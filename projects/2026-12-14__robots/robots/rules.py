@@ -35,11 +35,13 @@ class Robots:
     sitemaps: list[str] = field(default_factory=list)
 
     def _matching_agents(self, user_agent: str) -> list[str]:
-        target = str(user_agent).lower()
+        target = str(user_agent).lower().rstrip("*").strip()
+        # 注意: 默认 UA 是 "*", 去掉星号后是空串, 而任何字符串都以空串开头 ——
+        # 必须先判空, 否则 "*" 会匹配到所有具名组, 结果整站被别人的 Disallow 带走
+        if not target or target == "*":
+            return ["*"] if "*" in self.groups else []
         matched = [
-            agent
-            for agent in self.groups
-            if agent != "*" and (target.startswith(agent) or agent.startswith(target.rstrip("*")))
+            agent for agent in self.groups if agent != "*" and (target.startswith(agent) or agent.startswith(target))
         ]
         if matched:
             return matched
@@ -99,7 +101,10 @@ def parse(text: str) -> Robots:
             if in_group and pending:
                 flush()
             in_group = True
-            current_agents.append(value.lower())
+            agent = value.lower()
+            if agent not in ("*", ""):
+                agent = agent.rstrip("*")     # googlebot* 与 googlebot 等价
+            current_agents.append(agent)
             continue
         if key in ("allow", "disallow"):
             if not in_group:

@@ -59,3 +59,22 @@ def test_same_agent_multiple_groups_are_merged() -> None:
     robots = parse(text)
     assert robots.allowed("/a", "bot") is False
     assert robots.allowed("/b", "bot") is False
+
+
+def test_wildcard_agent_is_not_captured_by_named_groups() -> None:
+    """默认 UA 是 "*", 去掉星号后成了空串; 若不先判空, 它会匹配到所有具名组。"""
+    text = "User-agent: BadBot\nDisallow: /\n\nUser-agent: *\nDisallow: /admin\n"
+    robots = parse(text)
+    assert robots.allowed("/news") is True
+    assert robots.allowed("/news", "*") is True
+    assert robots.allowed("/news", "BadBot/1.0") is False
+
+
+def test_crawl_delay_readable_with_named_group_present() -> None:
+    text = "User-agent: BadBot\nDisallow: /\n\nUser-agent: *\nCrawl-delay: 3\n"
+    assert parse(text).crawl_delay() == 3.0
+
+
+def test_agent_field_with_trailing_star() -> None:
+    robots = parse("User-agent: googlebot*\nDisallow: /x\n")
+    assert robots.allowed("/x", "googlebot") is False

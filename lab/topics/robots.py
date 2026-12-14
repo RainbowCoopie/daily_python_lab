@@ -82,11 +82,13 @@ class Robots:
     sitemaps: list[str] = field(default_factory=list)
 
     def _matching_agents(self, user_agent: str) -> list[str]:
-        target = str(user_agent).lower()
+        target = str(user_agent).lower().rstrip("*").strip()
+        # 注意: 默认 UA 是 "*", 去掉星号后是空串, 而任何字符串都以空串开头 ——
+        # 必须先判空, 否则 "*" 会匹配到所有具名组, 结果整站被别人的 Disallow 带走
+        if not target or target == "*":
+            return ["*"] if "*" in self.groups else []
         matched = [
-            agent
-            for agent in self.groups
-            if agent != "*" and (target.startswith(agent) or agent.startswith(target.rstrip("*")))
+            agent for agent in self.groups if agent != "*" and (target.startswith(agent) or agent.startswith(target))
         ]
         if matched:
             return matched
@@ -146,7 +148,10 @@ def parse(text: str) -> Robots:
             if in_group and pending:
                 flush()
             in_group = True
-            current_agents.append(value.lower())
+            agent = value.lower()
+            if agent not in ("*", ""):
+                agent = agent.rstrip("*")     # googlebot* 与 googlebot 等价
+            current_agents.append(agent)
             continue
         if key in ("allow", "disallow"):
             if not in_group:
@@ -286,6 +291,25 @@ def test_same_agent_multiple_groups_are_merged() -> None:
     robots = parse(text)
     assert robots.allowed("/a", "bot") is False
     assert robots.allowed("/b", "bot") is False
+
+
+def test_wildcard_agent_is_not_captured_by_named_groups() -> None:
+    """默认 UA 是 "*", 去掉星号后成了空串; 若不先判空, 它会匹配到所有具名组。"""
+    text = "User-agent: BadBot\\nDisallow: /\\n\\nUser-agent: *\\nDisallow: /admin\\n"
+    robots = parse(text)
+    assert robots.allowed("/news") is True
+    assert robots.allowed("/news", "*") is True
+    assert robots.allowed("/news", "BadBot/1.0") is False
+
+
+def test_crawl_delay_readable_with_named_group_present() -> None:
+    text = "User-agent: BadBot\\nDisallow: /\\n\\nUser-agent: *\\nCrawl-delay: 3\\n"
+    assert parse(text).crawl_delay() == 3.0
+
+
+def test_agent_field_with_trailing_star() -> None:
+    robots = parse("User-agent: googlebot*\\nDisallow: /x\\n")
+    assert robots.allowed("/x", "googlebot") is False
 ''',
 }
 
