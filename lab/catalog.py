@@ -46,6 +46,7 @@ from .topics import (
     cksum,
     urlkit,
     robots,
+    logfmt,
 )
 
 ALL_MODULES = [
@@ -93,6 +94,7 @@ ALL_MODULES = [
     cksum,
     urlkit,
     robots,
+    logfmt,
 ]
 
 
