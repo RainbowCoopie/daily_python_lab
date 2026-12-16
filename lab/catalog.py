@@ -47,6 +47,7 @@ from .topics import (
     urlkit,
     robots,
     logfmt,
+    timeago,
 )
 
 ALL_MODULES = [
@@ -95,6 +96,7 @@ ALL_MODULES = [
     urlkit,
     robots,
     logfmt,
+    timeago,
 ]
 
 
