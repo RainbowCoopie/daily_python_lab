@@ -48,6 +48,7 @@ from .topics import (
     robots,
     logfmt,
     timeago,
+    samplekit,
 )
 
 ALL_MODULES = [
@@ -97,6 +98,7 @@ ALL_MODULES = [
     robots,
     logfmt,
     timeago,
+    samplekit,
 ]
 
 
