@@ -49,6 +49,7 @@ from .topics import (
     logfmt,
     timeago,
     samplekit,
+    hashring,
 )
 
 ALL_MODULES = [
@@ -99,6 +100,7 @@ ALL_MODULES = [
     logfmt,
     timeago,
     samplekit,
+    hashring,
 ]
 
 
