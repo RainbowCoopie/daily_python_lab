@@ -50,6 +50,7 @@ from .topics import (
     timeago,
     samplekit,
     hashring,
+    chunker,
 )
 
 ALL_MODULES = [
@@ -101,6 +102,7 @@ ALL_MODULES = [
     timeago,
     samplekit,
     hashring,
+    chunker,
 ]
 
 
