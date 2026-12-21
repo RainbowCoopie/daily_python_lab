@@ -51,6 +51,7 @@ from .topics import (
     samplekit,
     hashring,
     chunker,
+    atomicfile,
 )
 
 ALL_MODULES = [
@@ -103,6 +104,7 @@ ALL_MODULES = [
     samplekit,
     hashring,
     chunker,
+    atomicfile,
 ]
 
 
