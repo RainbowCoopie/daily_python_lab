@@ -52,6 +52,7 @@ from .topics import (
     hashring,
     chunker,
     atomicfile,
+    webhooksign,
 )
 
 ALL_MODULES = [
@@ -105,6 +106,7 @@ ALL_MODULES = [
     hashring,
     chunker,
     atomicfile,
+    webhooksign,
 ]
 
 
