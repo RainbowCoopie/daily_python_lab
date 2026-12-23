@@ -4,6 +4,7 @@
 
 | 日期 | 项目 | 技术点 |
 |---|---|---|
+| 2026-12-23 | [JSON Patch (RFC 6902)](./projects/2026-12-23__jsonpatch) | JSON Patch · JSON Pointer · RFC 6902 · 原子性 |
 | 2026-12-22 | [Webhook 签名校验](./projects/2026-12-22__webhooksign) | HMAC · webhook · 重放防护 · 常量时间比较 |
 | 2026-12-21 | [原子写入与文件锁](./projects/2026-12-21__atomicfile) | 原子写 · os.replace · fsync · 文件锁 |
 | 2026-12-20 | [RAG 文本分块](./projects/2026-12-20__chunker) | RAG · 分块 · 中文句子边界 · 重叠控制 |
@@ -50,4 +51,4 @@
 
 ---
 
-共 43 个项目。最近更新: 2026-12-22
+共 44 个项目。最近更新: 2026-12-23

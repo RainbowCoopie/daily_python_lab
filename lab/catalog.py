@@ -53,6 +53,7 @@ from .topics import (
     chunker,
     atomicfile,
     webhooksign,
+    jsonpatch,
 )
 
 ALL_MODULES = [
@@ -107,6 +108,7 @@ ALL_MODULES = [
     chunker,
     atomicfile,
     webhooksign,
+    jsonpatch,
 ]
 
 
