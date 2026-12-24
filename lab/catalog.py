@@ -54,6 +54,7 @@ from .topics import (
     atomicfile,
     webhooksign,
     jsonpatch,
+    magic,
 )
 
 ALL_MODULES = [
@@ -109,6 +110,7 @@ ALL_MODULES = [
     atomicfile,
     webhooksign,
     jsonpatch,
+    magic,
 ]
 
 
