@@ -55,6 +55,7 @@ from .topics import (
     webhooksign,
     jsonpatch,
     magic,
+    cronkit,
 )
 
 ALL_MODULES = [
@@ -111,6 +112,7 @@ ALL_MODULES = [
     webhooksign,
     jsonpatch,
     magic,
+    cronkit,
 ]
 
 

@@ -4,6 +4,7 @@
 
 | 日期 | 项目 | 技术点 |
 |---|---|---|
+| 2026-12-25 | [cron 表达式解析与下次触发](./projects/2026-12-25__cronkit) | cron · 定时任务 · Vixie OR 规则 · 日期计算 |
 | 2026-12-24 | [文件类型嗅探（魔数）](./projects/2026-12-24__magic) | magic bytes · MIME · 上传校验 · ZIP 家族 |
 | 2026-12-23 | [JSON Patch (RFC 6902)](./projects/2026-12-23__jsonpatch) | JSON Patch · JSON Pointer · RFC 6902 · 原子性 |
 | 2026-12-22 | [Webhook 签名校验](./projects/2026-12-22__webhooksign) | HMAC · webhook · 重放防护 · 常量时间比较 |
@@ -52,4 +53,4 @@
 
 ---
 
-共 45 个项目。最近更新: 2026-12-24
+共 46 个项目。最近更新: 2026-12-25
