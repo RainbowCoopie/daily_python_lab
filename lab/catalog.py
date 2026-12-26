@@ -56,6 +56,7 @@ from .topics import (
     jsonpatch,
     magic,
     cronkit,
+    semverkit,
 )
 
 ALL_MODULES = [
@@ -113,6 +114,7 @@ ALL_MODULES = [
     jsonpatch,
     magic,
     cronkit,
+    semverkit,
 ]
 
 
