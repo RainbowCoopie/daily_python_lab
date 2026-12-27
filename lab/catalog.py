@@ -57,6 +57,7 @@ from .topics import (
     magic,
     cronkit,
     semverkit,
+    cachectl,
 )
 
 ALL_MODULES = [
@@ -115,6 +116,7 @@ ALL_MODULES = [
     magic,
     cronkit,
     semverkit,
+    cachectl,
 ]
 
 
