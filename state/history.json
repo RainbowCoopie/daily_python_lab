@@ -387,6 +387,14 @@
       "status": "ok",
       "note": "",
       "finished_at": "2026-12-27T09:30:47"
+    },
+    {
+      "date": "2026-12-28",
+      "slug": "ignorefile",
+      "project": "2026-12-28__ignorefile",
+      "status": "ok",
+      "note": "",
+      "finished_at": "2026-12-28T09:30:47"
     }
   ]
 }

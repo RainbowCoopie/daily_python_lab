@@ -58,6 +58,7 @@ from .topics import (
     cronkit,
     semverkit,
     cachectl,
+    ignorefile,
 )
 
 ALL_MODULES = [
@@ -117,6 +118,7 @@ ALL_MODULES = [
     cronkit,
     semverkit,
     cachectl,
+    ignorefile,
 ]
 
 
