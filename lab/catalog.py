@@ -59,6 +59,7 @@ from .topics import (
     semverkit,
     cachectl,
     ignorefile,
+    fuzzy,
 )
 
 ALL_MODULES = [
@@ -119,6 +120,7 @@ ALL_MODULES = [
     semverkit,
     cachectl,
     ignorefile,
+    fuzzy,
 ]
 
 
