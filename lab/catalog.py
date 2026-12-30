@@ -60,6 +60,7 @@ from .topics import (
     cachectl,
     ignorefile,
     fuzzy,
+    b64x,
 )
 
 ALL_MODULES = [
@@ -121,6 +122,7 @@ ALL_MODULES = [
     cachectl,
     ignorefile,
     fuzzy,
+    b64x,
 ]
 
 
