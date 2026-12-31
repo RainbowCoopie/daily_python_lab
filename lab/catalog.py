@@ -61,6 +61,7 @@ from .topics import (
     ignorefile,
     fuzzy,
     b64x,
+    ttlcache,
 )
 
 ALL_MODULES = [
@@ -123,6 +124,7 @@ ALL_MODULES = [
     ignorefile,
     fuzzy,
     b64x,
+    ttlcache,
 ]
 
 
