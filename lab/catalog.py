@@ -62,6 +62,7 @@ from .topics import (
     fuzzy,
     b64x,
     ttlcache,
+    bloom,
 )
 
 ALL_MODULES = [
@@ -125,6 +126,7 @@ ALL_MODULES = [
     fuzzy,
     b64x,
     ttlcache,
+    bloom,
 ]
 
 
