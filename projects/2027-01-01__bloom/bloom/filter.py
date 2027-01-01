@@ -24,7 +24,10 @@ class BloomFilter:
 
     @property
     def count(self) -> int:
-        """已插入的不重复元素个数。"""
+        """近似计数: add() 时过滤器判定为「已存在」的不重复计入。
+
+        注意这个判定本身可能是假阳性, 所以 count 会略偏小(演示里插 1000 条显示 999)。
+        """
         return self._added
 
     def _positions(self, item: object):
