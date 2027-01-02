@@ -63,6 +63,7 @@ from .topics import (
     b64x,
     ttlcache,
     bloom,
+    swrr,
 )
 
 ALL_MODULES = [
@@ -127,6 +128,7 @@ ALL_MODULES = [
     b64x,
     ttlcache,
     bloom,
+    swrr,
 ]
 
 

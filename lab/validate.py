@@ -8,6 +8,7 @@ import hashlib
 import os
 import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 CACHE_SKIP_DIRS = {"__pycache__", ".pytest_cache"}
@@ -75,8 +76,11 @@ def compile_check(project_dir: Path, python_exe: str) -> tuple[bool, str]:
 def run_tests(project_dir: Path, python_exe: str) -> tuple[bool, str]:
     """在项目目录下跑 pytest。没有测试用例也算失败——每天至少要有可验证的东西。"""
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+    # 把 pytest 的 tmp_path 基目录钉到系统临时目录下(绝对路径)。
+    # 否则 TEMP 没配好时 pytest 会把 pytest-of-<user> 建在项目目录里, 被当成项目文件提交。
+    basetemp = Path(tempfile.gettempdir()).resolve() / "daily_python_lab_pytest"
     proc = subprocess.run(
-        [python_exe, "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider"],
+        [python_exe, "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider", "--basetemp", str(basetemp)],
         cwd=str(project_dir),
         capture_output=True,
         text=True,

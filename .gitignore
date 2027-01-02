@@ -1,4 +1,4 @@
-.venv/
+﻿.venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -8,3 +8,4 @@ logs/
 config.local.json
 state/local.json
 state/gate_cache.json
+pytest-of-*/

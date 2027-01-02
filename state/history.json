@@ -427,6 +427,14 @@
       "status": "ok",
       "note": "",
       "finished_at": "2027-01-01T09:30:53"
+    },
+    {
+      "date": "2027-01-02",
+      "slug": "swrr",
+      "project": "2027-01-02__swrr",
+      "status": "ok",
+      "note": "",
+      "finished_at": "2027-01-02T09:30:40"
     }
   ]
 }
